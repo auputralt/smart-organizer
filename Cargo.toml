@@ -1,0 +1,22 @@
+[package]
+name = "smart_organizer"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform CLI for automatic file organization and deduplication"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+eframe = "0.31"
+indicatif = "0.17"
+notify = "7"
+rfd = "0.15"
+rayon = "1.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
